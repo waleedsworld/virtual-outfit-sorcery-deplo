@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sparkles } from 'lucide-react';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -30,46 +30,59 @@ const Navbar = () => {
   ];
 
   return (
-    <nav 
+    <nav
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12',
-        isScrolled 
-          ? 'bg-white/80 backdrop-blur-md shadow-subtle' 
-          : 'bg-transparent'
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-3.5 px-6 md:px-12',
+        isScrolled
+          ? 'bg-background/70 backdrop-blur-xl border-b border-border/60 shadow-[0_4px_30px_-12px_rgba(30,40,90,0.18)]'
+          : 'bg-transparent border-b border-transparent'
       )}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link to="/" className="flex items-center space-x-2">
-          <span className="font-bold text-xl bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent">
+        <Link to="/" className="flex items-center gap-2 group">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[hsl(var(--brand-2))] text-white shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6">
+            <Sparkles size={17} strokeWidth={2.4} />
+          </span>
+          <span className="font-display text-2xl font-semibold tracking-tight text-gradient">
             VitrOn
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={cn(
-                'text-sm font-medium transition-colors hover:text-primary',
-                location.pathname === link.path ? 'text-primary' : 'text-muted-foreground'
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Link 
-            to="/try-on" 
-            className="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors"
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => {
+            const active = location.pathname === link.path;
+            return (
+              <Link
+                key={link.name}
+                to={link.path}
+                className={cn(
+                  'group relative text-sm font-medium transition-colors hover:text-primary',
+                  active ? 'text-primary' : 'text-muted-foreground'
+                )}
+              >
+                {link.name}
+                <span
+                  className={cn(
+                    'absolute -bottom-1.5 left-0 h-0.5 rounded-full bg-gradient-to-r from-primary to-[hsl(var(--brand-2))] transition-all duration-300',
+                    active ? 'w-full' : 'w-0 group-hover:w-full'
+                  )}
+                />
+              </Link>
+            );
+          })}
+          <Link
+            to="/try-on"
+            className="shine inline-flex items-center gap-1.5 bg-gradient-to-r from-primary to-[hsl(var(--brand-2))] text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg shadow-primary/20 transition-all duration-300 hover:shadow-primary/30 hover:-translate-y-0.5"
           >
+            <Sparkles size={14} />
             Try Now
           </Link>
         </div>
 
         {/* Mobile Menu Button */}
-        <button 
-          className="md:hidden text-foreground"
+        <button
+          className="md:hidden text-foreground p-1 rounded-lg hover:bg-muted transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -79,23 +92,24 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b shadow-md py-4 px-6 flex flex-col space-y-4 slide-up">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border shadow-lg py-4 px-6 flex flex-col space-y-1 slide-up">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               to={link.path}
               className={cn(
-                'text-sm font-medium transition-colors',
-                location.pathname === link.path ? 'text-primary' : 'text-foreground'
+                'text-sm font-medium transition-colors px-3 py-2.5 rounded-lg hover:bg-muted',
+                location.pathname === link.path ? 'text-primary bg-primary/5' : 'text-foreground'
               )}
             >
               {link.name}
             </Link>
           ))}
-          <Link 
-            to="/try-on" 
-            className="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors w-full text-center"
+          <Link
+            to="/try-on"
+            className="mt-2 inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-primary to-[hsl(var(--brand-2))] text-white px-4 py-2.5 rounded-lg text-sm font-medium w-full text-center"
           >
+            <Sparkles size={14} />
             Try Now
           </Link>
         </div>

@@ -1,5 +1,4 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,65 +6,76 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    
+    --background: 40 30% 99%;
+    --foreground: 230 25% 12%;
+
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    
+    --card-foreground: 230 25% 12%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
-    
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 240 5.9% 10%;
-    
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 221 83% 53%;
-    
-    --radius: 0.5rem;
+    --popover-foreground: 230 25% 12%;
+
+    --primary: 232 62% 46%;
+    --primary-foreground: 40 30% 99%;
+
+    --secondary: 232 30% 96%;
+    --secondary-foreground: 232 30% 18%;
+
+    --muted: 232 20% 95.5%;
+    --muted-foreground: 232 10% 44%;
+
+    --accent: 28 88% 55%;
+    --accent-foreground: 30 40% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 232 18% 90%;
+    --input: 232 18% 90%;
+    --ring: 232 62% 46%;
+
+    --radius: 0.75rem;
+
+    /* Extended premium tokens (ui-design lens) */
+    --brand-1: 232 72% 54%;
+    --brand-2: 258 68% 58%;
+    --brand-3: 28 88% 55%;
+    --surface-veil: 232 40% 12%;
   }
-  
+
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --background: 232 28% 8%;
+    --foreground: 40 30% 96%;
+
+    --card: 232 24% 11%;
+    --card-foreground: 40 30% 96%;
+
+    --popover: 232 24% 11%;
+    --popover-foreground: 40 30% 96%;
+
+    --primary: 230 80% 66%;
+    --primary-foreground: 232 40% 10%;
+
+    --secondary: 232 20% 18%;
+    --secondary-foreground: 40 20% 92%;
+
+    --muted: 232 18% 17%;
+    --muted-foreground: 232 12% 62%;
+
+    --accent: 30 92% 60%;
+    --accent-foreground: 30 40% 10%;
+
+    --destructive: 0 62% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 232 16% 22%;
+    --input: 232 16% 22%;
+    --ring: 230 80% 66%;
+
+    --brand-1: 230 80% 66%;
+    --brand-2: 262 74% 70%;
+    --brand-3: 30 92% 60%;
+    --surface-veil: 232 40% 4%;
   }
 }
 
@@ -73,100 +83,206 @@
   * {
     @apply border-border;
   }
-  
+
   html {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
-  
+
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv01", "cv03", "ss01";
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: hsl(var(--brand-1) / 0.22);
+    color: hsl(var(--foreground));
+  }
+
+  /* Refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.28);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.6);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
 @layer components {
   .glass-card {
-    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_40px_-12px_rgba(30,40,90,0.25)];
   }
-  
+  .dark .glass-card {
+    @apply bg-white/[0.06] border-white/10 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)];
+  }
+
   .glass-dark {
     @apply bg-black/70 backdrop-blur-md border border-white/10 shadow-lg;
   }
 }
 
 @layer utilities {
-  .fade-in {
-    animation: fadeIn 0.5s ease-in-out forwards;
+  /* Gradient / brand text */
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--brand-1)),
+      hsl(var(--brand-2)) 55%,
+      hsl(var(--brand-3))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  
-  .slide-up {
-    animation: slideUp 0.5s ease-out forwards;
+
+  .text-gradient-animated {
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--brand-1)),
+      hsl(var(--brand-2)) 40%,
+      hsl(var(--brand-3)) 60%,
+      hsl(var(--brand-1))
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 6s ease infinite;
   }
-  
-  .scale-in {
-    animation: scaleIn 0.5s ease-out forwards;
+
+  /* Atmospheric mesh background */
+  .mesh-bg {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(48% 55% at 15% 10%, hsl(var(--brand-1) / 0.14) 0%, transparent 60%),
+      radial-gradient(42% 48% at 88% 18%, hsl(var(--brand-3) / 0.12) 0%, transparent 62%),
+      radial-gradient(50% 55% at 78% 88%, hsl(var(--brand-2) / 0.12) 0%, transparent 60%);
   }
-  
-  .delayed-100 {
-    animation-delay: 100ms;
+
+  /* Subtle film grain overlay */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
   }
-  
-  .delayed-200 {
-    animation-delay: 200ms;
+
+  .hover-lift {
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      box-shadow 0.35s ease;
   }
-  
-  .delayed-300 {
-    animation-delay: 300ms;
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 48px -18px hsl(var(--surface-veil) / 0.4);
   }
+
+  /* Shine sweep for premium buttons */
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    transform: skewX(-18deg);
+    transition: left 0.7s ease;
+  }
+  .shine:hover::after {
+    left: 130%;
+  }
+
+  /* Brand glow ring */
+  .ring-glow {
+    box-shadow: 0 0 0 1px hsl(var(--brand-1) / 0.25),
+      0 0 32px -8px hsl(var(--brand-1) / 0.35);
+  }
+
+  .fade-in { animation: fadeIn 0.6s ease-in-out forwards; }
+  .slide-up { animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .scale-in { animation: scaleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .reveal-up { opacity: 0; animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  .delayed-100 { animation-delay: 100ms; }
+  .delayed-200 { animation-delay: 200ms; }
+  .delayed-300 { animation-delay: 300ms; }
+  .delayed-400 { animation-delay: 400ms; }
+  .delayed-500 { animation-delay: 500ms; }
+}
+
+@keyframes gradient-pan {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-.page-transition-enter {
-  opacity: 0;
-  transform: translateY(10px);
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(24px, -30px) scale(1.08); }
+  66% { transform: translate(-20px, 18px) scale(0.96); }
 }
 
+.animate-blob { animation: blob-drift 16s ease-in-out infinite; }
+
+.page-transition-enter { opacity: 0; transform: translateY(10px); }
 .page-transition-enter-active {
   opacity: 1;
   transform: translateY(0);
   transition: opacity 300ms, transform 300ms;
 }
-
-.page-transition-exit {
-  opacity: 1;
-}
-
+.page-transition-exit { opacity: 1; }
 .page-transition-exit-active {
   opacity: 0;
   transform: translateY(-10px);
@@ -177,7 +293,7 @@
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.25) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   background-size: 200% 100%;
@@ -185,10 +301,15 @@
 }
 
 @keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -96,15 +96,17 @@ const Index = () => {
           </div>
         </section>
         
-        <section className="py-16 bg-primary text-white">
-          <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
-            <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Shopping Experience?</h2>
-            <p className="text-primary-foreground/90 mb-8 text-lg">
+        <section className="relative overflow-hidden py-24 bg-gradient-to-br from-primary via-[hsl(var(--brand-2))] to-primary text-white">
+          <div className="pointer-events-none absolute -top-24 -left-16 h-80 w-80 rounded-full bg-white/10 blur-3xl animate-blob" />
+          <div className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-[hsl(var(--brand-3))]/25 blur-3xl animate-blob" style={{ animationDelay: '4s' }} />
+          <div className="relative max-w-4xl mx-auto px-6 md:px-12 text-center">
+            <h2 className="font-display text-4xl md:text-5xl font-semibold mb-6">Ready to transform your shopping experience?</h2>
+            <p className="text-white/85 mb-8 text-lg max-w-2xl mx-auto">
               Try our virtual fitting room today and see how clothing items will look on you before making a purchase decision.
             </p>
-            <Link 
-              to="/try-on" 
-              className="inline-flex items-center justify-center gap-2 bg-white text-primary px-8 py-3 rounded-md font-medium hover:bg-primary-foreground transition-colors"
+            <Link
+              to="/try-on"
+              className="shine inline-flex items-center justify-center gap-2 bg-white text-primary px-8 py-3.5 rounded-xl font-medium shadow-xl transition-transform hover:-translate-y-0.5"
             >
               Try On Clothes Now
               <ArrowRight size={18} />
