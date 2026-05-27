@@ -1,5 +1,6 @@
 
 import { useState, useRef, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, Camera, Shirt, RefreshCw } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -20,6 +21,30 @@ const TryOn = () => {
   const [showFullScreenLoader, setShowFullScreenLoader] = useState(false);
   
   const garmentSectionRef = useRef<HTMLDivElement>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Preselect a garment when arriving from the Lookbook (?garment=...&garmentTitle=...)
+  useEffect(() => {
+    const garmentParam = searchParams.get('garment');
+    if (!garmentParam) return;
+
+    const garmentTitle = searchParams.get('garmentTitle');
+    setSelectedGarmentUrl(garmentParam);
+    setGarmentImage(null);
+    setResultImage(null);
+    setError(null);
+    toast.success(
+      garmentTitle
+        ? `"${garmentTitle}" is ready — now upload your photo to try it on.`
+        : 'Garment selected — now upload your photo to try it on.'
+    );
+
+    // Clear the params so a refresh doesn't re-trigger the toast.
+    searchParams.delete('garment');
+    searchParams.delete('garmentTitle');
+    setSearchParams(searchParams, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleHumanImageSelected = (file: File) => {
     setHumanImage(file);

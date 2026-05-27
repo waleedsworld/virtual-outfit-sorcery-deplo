@@ -25,6 +25,7 @@ const Navbar = () => {
     { name: 'Home', path: '/' },
     { name: 'Try On', path: '/try-on' },
     { name: 'Islamic Try On', path: '/islamic-try-on' },
+    { name: 'Gallery', path: '/gallery' },
     { name: 'How It Works', path: '/#how-it-works' },
     { name: 'About', path: '/#about' },
   ];
