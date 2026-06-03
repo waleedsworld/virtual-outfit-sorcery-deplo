@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Menu, X, Sparkles } from 'lucide-react';
+import { useLookbookCount } from '@/hooks/useLookbookCount';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const lookbookCount = useLookbookCount();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +28,7 @@ const Navbar = () => {
     { name: 'Try On', path: '/try-on' },
     { name: 'Islamic Try On', path: '/islamic-try-on' },
     { name: 'Gallery', path: '/gallery' },
+    { name: 'Lookbook', path: '/lookbook', badge: lookbookCount },
     { name: 'How It Works', path: '/#how-it-works' },
     { name: 'About', path: '/#about' },
   ];
@@ -63,6 +66,11 @@ const Navbar = () => {
                 )}
               >
                 {link.name}
+                {'badge' in link && !!link.badge && (
+                  <span className="ml-1 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-primary to-[hsl(var(--brand-2))] text-white text-[10px] font-semibold align-middle">
+                    {link.badge}
+                  </span>
+                )}
                 <span
                   className={cn(
                     'absolute -bottom-1.5 left-0 h-0.5 rounded-full bg-gradient-to-r from-primary to-[hsl(var(--brand-2))] transition-all duration-300',
@@ -104,6 +112,11 @@ const Navbar = () => {
               )}
             >
               {link.name}
+              {'badge' in link && !!link.badge && (
+                <span className="ml-1 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-primary to-[hsl(var(--brand-2))] text-white text-[10px] font-semibold align-middle">
+                  {link.badge}
+                </span>
+              )}
             </Link>
           ))}
           <Link

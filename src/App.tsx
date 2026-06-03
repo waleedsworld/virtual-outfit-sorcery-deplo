@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import TryOn from "./pages/TryOn";
 import IslamicTryOn from "./pages/IslamicTryOn";
 import Gallery from "./pages/Gallery";
+import Lookbook from "./pages/Lookbook";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,6 +28,7 @@ const App = () => (
             <Route path="/try-on" element={<TryOn />} />
             <Route path="/islamic-try-on" element={<IslamicTryOn />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/lookbook" element={<Lookbook />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

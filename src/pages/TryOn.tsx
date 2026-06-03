@@ -8,6 +8,8 @@ import UploadArea from '@/components/UploadArea';
 import ResultCard from '@/components/ResultCard';
 import { MetaTags } from '@/utils/MetaTags';
 import { processImages } from '@/services/tryOnService';
+import { saveLook } from '@/services/lookbookService';
+import { notifyLookbookChanged } from '@/hooks/useLookbookCount';
 import { toast } from 'sonner';
 
 const TryOn = () => {
@@ -104,6 +106,20 @@ const TryOn = () => {
       if (result.success) {
         setResultImage(result.resultImage);
         setRetryCount(0);
+
+        // Persist the generated look to the user's lookbook so it survives
+        // reloads and can be revisited and compared later.
+        const matchedGarment = featuredGarments.find(
+          (g) => g.imageUrl === selectedGarmentUrl
+        );
+        saveLook({
+          resultImage: result.resultImage,
+          garmentThumbUrl: selectedGarmentUrl ?? undefined,
+          garmentTitle: matchedGarment?.title,
+          source: 'try-on',
+        })
+          .then(() => notifyLookbookChanged())
+          .catch((err) => console.error('Failed to save look to lookbook:', err));
       } else {
         console.error('Processing failed with error:', result.error, 'Raw error:', result.rawError);
         setError(result.error || 'Failed to process images');
