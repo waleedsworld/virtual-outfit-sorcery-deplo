@@ -23,6 +23,31 @@ const Navbar = () => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
+  // Lock body scroll and allow Escape/resize to dismiss the mobile menu.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const handleResize = () => {
+      // md breakpoint (768px): once the desktop nav appears, drop the overlay.
+      if (window.innerWidth >= 768) setMobileMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKey);
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKey);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Try On', path: '/try-on' },
@@ -91,9 +116,11 @@ const Navbar = () => {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-foreground p-1 rounded-lg hover:bg-muted transition-colors"
+          className="md:hidden text-foreground -mr-1 inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-muted transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -101,11 +128,15 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border shadow-lg py-4 px-6 flex flex-col space-y-1 slide-up">
+        <div
+          id="mobile-menu"
+          className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border shadow-lg py-4 px-6 flex flex-col space-y-1 slide-up max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain"
+        >
           {navLinks.map((link) => (
             <Link
               key={link.name}
               to={link.path}
+              onClick={() => setMobileMenuOpen(false)}
               className={cn(
                 'text-sm font-medium transition-colors px-3 py-2.5 rounded-lg hover:bg-muted',
                 location.pathname === link.path ? 'text-primary bg-primary/5' : 'text-foreground'

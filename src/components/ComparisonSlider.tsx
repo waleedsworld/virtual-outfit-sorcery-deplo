@@ -82,7 +82,9 @@ const ComparisonSlider = ({
 
     const handleTouchMove = (e: TouchEvent) => {
       if (!isDragging || !containerRef.current) return;
-      
+      // Stop the page from scrolling while the user drags the handle.
+      if (e.cancelable) e.preventDefault();
+
       const touch = e.touches[0];
       const rect = containerRef.current.getBoundingClientRect();
       const x = touch.clientX - rect.left;
@@ -94,7 +96,7 @@ const ComparisonSlider = ({
 
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseup', handleMouseUp);
-    window.addEventListener('touchmove', handleTouchMove);
+    window.addEventListener('touchmove', handleTouchMove, { passive: false });
     window.addEventListener('touchend', handleTouchEnd);
 
     return () => {
@@ -109,7 +111,7 @@ const ComparisonSlider = ({
     <div 
       ref={containerRef}
       className={cn(
-        'relative w-full h-full overflow-hidden rounded-xl shadow-elevated cursor-grab active:cursor-grabbing',
+        'comparison-slider relative w-full h-full overflow-hidden rounded-xl shadow-elevated cursor-grab active:cursor-grabbing select-none',
         !isLoaded && 'bg-muted',
         className
       )}

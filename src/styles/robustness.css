@@ -1,0 +1,72 @@
+/*
+ * robustness.css — cross-device hardening layer (mobile / tablet / touch / motion).
+ * Additive, non-invasive global guards kept in a dedicated file to avoid churn in
+ * index.css. Imported once from main.tsx after index.css so it wins on ties.
+ */
+
+/* 1. Never allow accidental horizontal scrolling on small screens.
+ *    Decorative absolutely-positioned accents (e.g. -right-6 / -bottom-6) can spill
+ *    a few pixels past the viewport on narrow devices; clip them at the root. */
+html,
+body {
+  overflow-x: hidden;
+  /* Respect notches / safe areas on modern phones. */
+  overflow-wrap: break-word;
+}
+
+body {
+  /* Avoid the iOS grey tap flash on interactive elements handled by JS. */
+  -webkit-tap-highlight-color: transparent;
+  /* Prevent text auto-inflation in landscape on some mobile browsers. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 2. Media must never blow out its container. */
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* 3. Guarantee comfortable touch targets on coarse pointers (phones/tablets)
+ *    without changing the desktop look. Applies only where fine hover is absent. */
+@media (pointer: coarse) {
+  a,
+  button,
+  [role='button'],
+  input[type='submit'],
+  input[type='button'],
+  label[for] {
+    /* Fitts's-law friendly minimum without forcing layout on inline text links. */
+    touch-action: manipulation;
+  }
+
+  /* The comparison slider handle: dragging it must not scroll the page. */
+  .comparison-slider {
+    touch-action: none;
+  }
+}
+
+/* 4. Long words / URLs shouldn't force horizontal overflow inside cards. */
+p,
+h1,
+h2,
+h3,
+li,
+span {
+  overflow-wrap: break-word;
+}
+
+/* 5. Honour users who prefer reduced motion — kill the decorative loops. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

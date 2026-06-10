@@ -177,8 +177,8 @@ const TryOn = () => {
       <Navbar />
       
       {showFullScreenLoader && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-white p-8 rounded-xl shadow-xl max-w-md w-full text-center">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white p-6 sm:p-8 rounded-xl shadow-xl max-w-md w-full text-center">
             <div className="w-16 h-16 border-4 border-primary/30 border-t-primary rounded-full animate-spin mx-auto mb-6" />
             <h3 className="text-xl font-semibold mb-2">Processing Your Try-On</h3>
             <p className="text-muted-foreground">Please wait while our AI generates your personalized try-on result...</p>
