@@ -18,6 +18,7 @@ const IslamicTryOn = () => {
       
       <Navbar />
 
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
       {/* Hero Section */}
       <section className="min-h-[80vh] w-full flex flex-col items-center justify-center pt-24 pb-16 px-6 md:px-12 overflow-hidden relative">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_50%_50%,hsl(180,40%,30%,0.1)_0%,hsl(0,0%,100%,0)_100%)]" />
@@ -53,17 +54,22 @@ const IslamicTryOn = () => {
           <div className="relative aspect-[4/3] w-full max-w-md mx-auto md:ml-auto fade-in delayed-200">
             <div className="absolute inset-0 rounded-xl overflow-hidden shadow-elevated">
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-teal-50 opacity-30" />
-              <img 
-                src="https://zuhd.store/cdn/shop/files/9ZuhdStyle-ModernIslamicAttireArtboard1.jpg?v=1694082159&width=1080" 
-                alt="Islamic Virtual Try-On Showcase" 
+              <img
+                src="https://zuhd.store/cdn/shop/files/9ZuhdStyle-ModernIslamicAttireArtboard1.jpg?v=1694082159&width=1080"
+                alt="Model wearing modern Islamic attire in a virtual try-on showcase"
                 className="w-full h-full object-cover"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
             <div className="absolute -bottom-6 -right-6 w-48 h-48 rounded-lg overflow-hidden shadow-elevated glass-card scale-in delayed-300">
-              <img 
-                src="https://zuhd.store/cdn/shop/products/Artboard1_fdb57087-f939-47bb-81c4-862fdba4503f.png?v=1695127396&width=1080" 
-                alt="Islamic Virtual Try-On Example" 
+              <img
+                src="https://zuhd.store/cdn/shop/products/Artboard1_fdb57087-f939-47bb-81c4-862fdba4503f.png?v=1695127396&width=1080"
+                alt="Example of an Islamic clothing virtual try-on result"
                 className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -173,6 +179,7 @@ const IslamicTryOn = () => {
           </Link>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

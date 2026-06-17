@@ -54,18 +54,21 @@ const ResultCard = ({ imageUrl, title, className }: ResultCardProps) => {
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden">
         {isLoading && (
-          <div className="absolute inset-0 bg-muted flex items-center justify-center">
+          <div className="absolute inset-0 bg-muted flex items-center justify-center" role="status" aria-live="polite">
             <div className="absolute inset-0 image-shimmer" />
             <div className="relative w-10 h-10 border-[3px] border-primary/25 border-t-primary rounded-full animate-spin" />
+            <span className="sr-only">Loading result image…</span>
           </div>
         )}
         <img
           src={imageUrl}
-          alt={title || 'Try-on result'}
+          alt={title || 'Virtual try-on result'}
           className={cn(
             'w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]',
             isLoading ? 'opacity-0' : 'opacity-100'
           )}
+          loading="lazy"
+          decoding="async"
           onLoad={() => setIsLoading(false)}
         />
         {/* Action overlay on hover */}

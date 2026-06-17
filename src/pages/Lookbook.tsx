@@ -135,7 +135,7 @@ const Lookbook = () => {
 
       <Navbar />
 
-      <main className="flex-1 pt-24 pb-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-24 pb-16 focus:outline-none">
         <div className="max-w-6xl mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
             <div>

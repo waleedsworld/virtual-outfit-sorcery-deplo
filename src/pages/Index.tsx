@@ -19,7 +19,7 @@ const Index = () => {
       
       <Navbar />
       
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
         
         <FeatureSection
@@ -82,10 +82,12 @@ const Index = () => {
               
               <div className="relative">
                 <div className="aspect-video rounded-xl overflow-hidden shadow-elevated bg-muted">
-                  <img 
-                    src="https://www.aiease.ai/wp-content/uploads/2024/11/virtual-try-on-floral-dress-to-a-female-model-portrait-with-ai-ease-for-free.webp" 
-                    alt="Virtual Try-On Technology" 
+                  <img
+                    src="https://www.aiease.ai/wp-content/uploads/2024/11/virtual-try-on-floral-dress-to-a-female-model-portrait-with-ai-ease-for-free.webp"
+                    alt="AI-generated portrait of a model wearing a floral dress produced by the try-on technology"
                     className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 

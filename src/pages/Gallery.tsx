@@ -46,7 +46,7 @@ const Gallery = () => {
 
       <Navbar />
 
-      <main className="flex-1 pt-24 pb-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-24 pb-16 focus:outline-none">
         <div className="max-w-6xl mx-auto px-6 md:px-12">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-10">

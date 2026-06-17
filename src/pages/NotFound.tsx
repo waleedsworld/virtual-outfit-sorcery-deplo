@@ -21,7 +21,7 @@ const NotFound = () => {
         canonicalUrl="https://virtualfit.ai/404"
       />
 
-      <div className="text-center max-w-md">
+      <main id="main-content" tabIndex={-1} className="text-center max-w-md focus:outline-none">
         <p className="text-7xl md:text-8xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
           404
         </p>
@@ -37,7 +37,7 @@ const NotFound = () => {
           <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
           Back to Home
         </Link>
-      </div>
+      </main>
     </div>
   );
 };

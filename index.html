@@ -4,6 +4,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Warm up the Google Fonts connection early so the Inter webfont
+         (pulled in via CSS @import) resolves DNS/TLS in parallel. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <title>VirtualFit - AI Virtual Clothing Try-On Experience</title>
     <meta name="description" content="Try on clothes virtually with AI technology. See how garments will look on you before you buy with our realistic virtual try-on experience." />
     <meta name="author" content="VirtualFit" />

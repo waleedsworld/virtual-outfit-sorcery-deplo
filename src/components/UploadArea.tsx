@@ -84,8 +84,18 @@ const UploadArea = ({
     inputRef.current?.click();
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      inputRef.current?.click();
+    }
+  };
+
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-label={label}
       className={cn(
         'group relative rounded-2xl border-2 border-dashed transition-all duration-300 flex flex-col items-center justify-center p-6 cursor-pointer overflow-hidden',
         isDragging
@@ -99,6 +109,7 @@ const UploadArea = ({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
     >
       <input
         ref={inputRef}
@@ -106,13 +117,15 @@ const UploadArea = ({
         accept={accept}
         onChange={handleFileChange}
         className="hidden"
+        aria-hidden="true"
+        tabIndex={-1}
       />
 
       {preview ? (
         <div className="w-full h-full relative">
           <img
             src={preview}
-            alt="Preview"
+            alt="Preview of the image you selected"
             className="w-full h-full object-contain rounded-xl"
           />
           {/* Hover overlay hint */}
@@ -122,15 +135,16 @@ const UploadArea = ({
             </span>
           </div>
           <button
+            type="button"
             className="absolute top-2.5 right-2.5 bg-black/60 backdrop-blur-sm text-white p-1.5 rounded-full transition-transform hover:scale-110 hover:bg-destructive"
-            aria-label="Remove image"
+            aria-label="Remove selected image"
             onClick={(e) => {
               e.stopPropagation();
               setPreview(null);
               if (inputRef.current) inputRef.current.value = '';
             }}
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
       ) : (

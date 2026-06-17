@@ -60,6 +60,7 @@ const Navbar = () => {
 
   return (
     <nav
+      aria-label="Main navigation"
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-3.5 px-6 md:px-12',
         isScrolled
@@ -85,6 +86,7 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 to={link.path}
+                aria-current={active ? 'page' : undefined}
                 className={cn(
                   'group relative text-sm font-medium transition-colors hover:text-primary',
                   active ? 'text-primary' : 'text-muted-foreground'
@@ -122,7 +124,7 @@ const Navbar = () => {
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-menu"
         >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </button>
       </div>
 
@@ -137,6 +139,7 @@ const Navbar = () => {
               key={link.name}
               to={link.path}
               onClick={() => setMobileMenuOpen(false)}
+              aria-current={location.pathname === link.path ? 'page' : undefined}
               className={cn(
                 'text-sm font-medium transition-colors px-3 py-2.5 rounded-lg hover:bg-muted',
                 location.pathname === link.path ? 'text-primary bg-primary/5' : 'text-foreground'

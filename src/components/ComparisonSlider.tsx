@@ -45,6 +45,24 @@ const ComparisonSlider = ({
     setIsDragging(false);
   };
 
+  // Arrow-key control so the comparison can be operated without a pointer.
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const step = e.shiftKey ? 10 : 2;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSliderPosition((p) => Math.max(p - step, 0));
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSliderPosition((p) => Math.min(p + step, 100));
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setSliderPosition(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setSliderPosition(100);
+    }
+  };
+
   const handleBeforeImageLoad = () => {
     setBeforeImageLoaded(true);
   };
@@ -118,21 +136,24 @@ const ComparisonSlider = ({
     >
       {/* Loading Indicator */}
       {!isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center" role="status" aria-live="polite">
           <div className="w-10 h-10 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
+          <span className="sr-only">Loading comparison images…</span>
         </div>
       )}
-      
+
       {/* Before Image */}
       <div className="absolute inset-0 w-full h-full">
-        <img 
+        <img
           ref={beforeImageRef}
-          src={beforeImage} 
-          alt="Before" 
+          src={beforeImage}
+          alt={`${beforeLabel}: original photo before the virtual try-on`}
           className={cn(
             "object-cover w-full h-full",
             !beforeImageLoaded && "opacity-0"
           )}
+          loading="lazy"
+          decoding="async"
           onLoad={handleBeforeImageLoad}
         />
       </div>
@@ -142,15 +163,17 @@ const ComparisonSlider = ({
         className="absolute inset-0 h-full overflow-hidden" 
         style={{ width: `${sliderPosition}%` }}
       >
-        <img 
+        <img
           ref={afterImageRef}
-          src={afterImage} 
-          alt="After" 
+          src={afterImage}
+          alt={`${afterLabel}: result photo after the virtual try-on`}
           className={cn(
             "object-cover w-full h-full",
             !afterImageLoaded && "opacity-0"
           )}
           style={{ objectPosition: 'left center' }}
+          loading="lazy"
+          decoding="async"
           onLoad={handleAfterImageLoad}
         />
       </div>
@@ -164,6 +187,14 @@ const ComparisonSlider = ({
         style={{ left: `${sliderPosition}%` }}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
+        onKeyDown={handleKeyDown}
+        role="slider"
+        tabIndex={0}
+        aria-label="Reveal before / after comparison"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(sliderPosition)}
+        aria-valuetext={`${Math.round(sliderPosition)}% revealing the ${afterLabel.toLowerCase()} image`}
       >
         <div className="bg-white rounded-full w-10 h-10 shadow-md flex items-center justify-center z-10">
           <div className="w-6 h-6 flex items-center justify-center">

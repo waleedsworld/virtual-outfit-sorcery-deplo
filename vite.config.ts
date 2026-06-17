@@ -17,4 +17,18 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    // Split large, rarely-changing vendor code out of the app bundle so it
+    // caches independently and the initial payload is smaller / parallelised.
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "react-router-dom"],
+          "query-vendor": ["@tanstack/react-query"],
+        },
+      },
+    },
+    // Raise the warning ceiling now that vendor code lives in its own chunk.
+    chunkSizeWarningLimit: 700,
+  },
 }));
