@@ -2,13 +2,18 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/HeroSection';
+import HeroSectionB from '@/components/HeroSectionB';
 import FeatureSection from '@/components/FeatureSection';
 import HowItWorks from '@/components/HowItWorks';
 import { MetaTags } from '@/utils/MetaTags';
+import { useLandingVariant } from '@/hooks/use-variant';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 const Index = () => {
+  // A/B landing test: /?variant=b renders the challenger hero, default is control.
+  const variant = useLandingVariant();
+
   return (
     <div className="min-h-screen">
       <MetaTags 
@@ -20,7 +25,7 @@ const Index = () => {
       <Navbar />
       
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
-        <HeroSection />
+        {variant === 'b' ? <HeroSectionB /> : <HeroSection />}
         
         <FeatureSection
           title="Virtual Try On Clothes With AI Magic"
