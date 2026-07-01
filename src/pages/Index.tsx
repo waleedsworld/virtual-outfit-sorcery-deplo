@@ -19,7 +19,7 @@ const Index = () => {
       <MetaTags 
         title="AI Virtual Clothing Try-On Experience"
         description="Transform your online shopping with our AI-powered virtual try-on technology. See exactly how clothes will look on you before purchasing."
-        canonicalUrl="https://virtualfit.ai"
+        canonicalUrl="https://aitryon.zuhd.store/"
       />
       
       <Navbar />

@@ -171,7 +171,7 @@ const TryOn = () => {
       <MetaTags 
         title="Try On Clothes Virtually"
         description="Upload your photo and try on clothes virtually using our AI technology. See how garments will look on you before purchasing."
-        canonicalUrl="https://virtualfit.ai/try-on"
+        canonicalUrl="https://aitryon.zuhd.store/try-on"
       />
       
       <Navbar />

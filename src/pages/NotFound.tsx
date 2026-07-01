@@ -18,7 +18,7 @@ const NotFound = () => {
       <MetaTags
         title="Page Not Found"
         description="The page you are looking for does not exist. Return to the VirtualFit homepage to try on clothes virtually."
-        canonicalUrl="https://virtualfit.ai/404"
+        canonicalUrl="https://aitryon.zuhd.store/404"
       />
 
       <main id="main-content" tabIndex={-1} className="text-center max-w-md focus:outline-none">

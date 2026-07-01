@@ -1,0 +1,8 @@
+# robots.txt for VirtualFit — https://aitryon.zuhd.store
+User-agent: *
+Allow: /
+
+# Keep raw upload assets out of the index
+Disallow: /uploads/
+
+Sitemap: https://aitryon.zuhd.store/sitemap.xml

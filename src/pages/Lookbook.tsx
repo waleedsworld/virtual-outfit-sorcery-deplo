@@ -130,7 +130,7 @@ const Lookbook = () => {
       <MetaTags
         title="My Lookbook"
         description="Revisit, compare, download and share every outfit you have tried on virtually. Your personal AI try-on wardrobe."
-        canonicalUrl="https://virtualfit.ai/lookbook"
+        canonicalUrl="https://aitryon.zuhd.store/lookbook"
       />
 
       <Navbar />

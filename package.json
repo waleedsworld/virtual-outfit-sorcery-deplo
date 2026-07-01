@@ -3,6 +3,26 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "description": "AI virtual clothing try-on web app — upload your photo and any garment to see a realistic try-on in seconds.",
+  "author": "Waleed Ajmal",
+  "license": "MIT",
+  "homepage": "https://aitryon.zuhd.store",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/waleedsworld/virtual-outfit-sorcery-deplo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/waleedsworld/virtual-outfit-sorcery-deplo/issues"
+  },
+  "keywords": [
+    "virtual-try-on",
+    "ai",
+    "fashion",
+    "react",
+    "vite",
+    "typescript",
+    "tailwindcss"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -13,7 +13,7 @@ const IslamicTryOn = () => {
       <MetaTags 
         title="Islamic Virtual Try-On Experience"
         description="Try on modern Islamic clothing virtually with our AI technology. Experience elegant, modest fashion with our realistic virtual try-on tool."
-        canonicalUrl="https://virtualfit.ai/islamic-try-on"
+        canonicalUrl="https://aitryon.zuhd.store/islamic-try-on"
       />
       
       <Navbar />

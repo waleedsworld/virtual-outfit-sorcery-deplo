@@ -1,0 +1,32 @@
+{
+  "name": "VirtualFit — AI Virtual Clothing Try-On",
+  "short_name": "VirtualFit",
+  "description": "Try on clothes virtually with AI. Upload your photo and any garment to see a realistic try-on in seconds.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0b12",
+  "theme_color": "#7c3aed",
+  "categories": ["shopping", "lifestyle", "photo"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
