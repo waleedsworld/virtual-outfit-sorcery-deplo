@@ -26,7 +26,7 @@ const Index = () => {
           title="Virtual Try On Clothes With AI Magic"
           description="Dive into the enchanting realm of fashion with our AI clothes technology. By training sophisticated models on extensive image datasets, our system converts your photos into virtual try-on experiences in just seconds."
           beforeImage="https://www.aiease.ai/wp-content/uploads/2024/11/change-woman-clothes-to-a-black-floral-dress-with-ai-ease-virtual-clothes-try-on-tool.webp"
-          afterImage="https://www.aiease.ai/wp-content/uploads/2024/11/virtual-try-on-floral-dress-to-a-female-model-portrait-with-ai-ease-for-free.web"
+          afterImage="https://www.aiease.ai/wp-content/uploads/2024/11/virtual-try-on-floral-dress-to-a-female-model-portrait-with-ai-ease-for-free.webp"
           className="bg-gradient-to-br from-blue-50 to-indigo-50/50"
         >
           <Link 
@@ -83,7 +83,7 @@ const Index = () => {
               <div className="relative">
                 <div className="aspect-video rounded-xl overflow-hidden shadow-elevated bg-muted">
                   <img 
-                    src="https://www.aiease.ai/wp-content/uploads/2024/11/virtual-try-on-floral-dress-to-a-female-model-portrait-with-ai-ease-for-free.web" 
+                    src="https://www.aiease.ai/wp-content/uploads/2024/11/virtual-try-on-floral-dress-to-a-female-model-portrait-with-ai-ease-for-free.webp" 
                     alt="Virtual Try-On Technology" 
                     className="w-full h-full object-cover"
                   />
