@@ -1,6 +1,6 @@
-
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { ArrowLeft } from "lucide-react";
 import { MetaTags } from '@/utils/MetaTags';
 
 const NotFound = () => {
@@ -14,19 +14,29 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <MetaTags 
+    <div className="min-h-screen flex items-center justify-center px-6 bg-gradient-to-br from-blue-50 to-indigo-50/50">
+      <MetaTags
         title="Page Not Found"
         description="The page you are looking for does not exist. Return to the VirtualFit homepage to try on clothes virtually."
         canonicalUrl="https://virtualfit.ai/404"
       />
-      
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+
+      <div className="text-center max-w-md">
+        <p className="text-7xl md:text-8xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+          404
+        </p>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight">This outfit didn't fit</h1>
+        <p className="mt-3 text-muted-foreground">
+          The page you're looking for wandered off the runway. Let's get you back
+          to the fitting room.
+        </p>
+        <Link
+          to="/"
+          className="inline-flex items-center justify-center gap-2 mt-8 bg-primary text-white px-6 py-3 rounded-md font-medium hover:bg-primary/90 transition-all hover:gap-3 group"
+        >
+          <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+          Back to Home
+        </Link>
       </div>
     </div>
   );
